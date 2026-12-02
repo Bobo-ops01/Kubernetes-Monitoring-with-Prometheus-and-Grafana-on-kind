@@ -25,3 +25,7 @@ serviceMonitor:
 prometheusRule:
   enabled: true
   releaseLabel: monitoring
+
+prometheusRule:
+  enabled: true
+  releaseLabel: monitoring
