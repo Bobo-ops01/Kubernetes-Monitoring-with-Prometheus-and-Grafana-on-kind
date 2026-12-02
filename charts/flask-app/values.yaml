@@ -21,3 +21,7 @@ resources:
 serviceMonitor:
   enabled: true
   interval: 15s
+
+prometheusRule:
+  enabled: true
+  releaseLabel: monitoring

@@ -1,0 +1,20 @@
+{{- if .Values.prometheusRule.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app: {{ .Release.Name }}
+    release: {{ .Values.prometheusRule.releaseLabel }}
+spec:
+  groups:
+    - name: flask-app.rules
+      rules:
+        - alert: FlaskAppDown
+          expr: absent(up{job="flask-app"} == 1)
+          for: 30s
+          labels:
+            severity: critical
+          annotations:
+            summary: No healthy flask-app pods are being scraped
+{{- end }}
